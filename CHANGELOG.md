@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com), and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [10.2.0] - 2026-12-12
+### Added
+* Add mercure version config option.
+* Add geolocation strategies config option.
+* Add Matomo custom dimensions config option.
+
+### Changed
+* Migrate form PHPStan to Mago for code analysis.
+
+### Deprecated
+* *Nothing*
+
+### Removed
+* *Nothing*
+
+### Fixed
+* *Nothing*
+
+
 ## [10.1.0] - 2026-06-11
 ### Added
 * *Nothing*

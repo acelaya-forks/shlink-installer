@@ -66,12 +66,15 @@ return [
                     Config\Option\UrlShortener\EnableMultiSegmentSlugsConfigOption::class,
                 'URL shortener > Trailing slashes' => Config\Option\UrlShortener\EnableTrailingSlashConfigOption::class,
                 'URL shortener > Mode' => Config\Option\UrlShortener\ShortUrlModeConfigOption::class,
-                'GeoLite2 license key' => Config\Option\UrlShortener\GeoLiteLicenseKeyConfigOption::class,
                 'Redirects > Status code (301/302/307/308)' =>
                     Config\Option\UrlShortener\RedirectStatusCodeConfigOption::class,
                 'Redirects > Caching life time' => Config\Option\UrlShortener\RedirectCacheLifeTimeConfigOption::class,
                 'Redirects > Caching visibility' =>
                     Config\Option\UrlShortener\RedirectCacheVisibilityConfigOption::class,
+            ],
+            'GEOLOCATION' => [
+                'Geolocation > Strategies' => Config\Option\Geolocation\GeolocationStrategiesConfigOption::class,
+                'Geolocation > GeoLite2 license key' => Config\Option\UrlShortener\GeoLiteLicenseKeyConfigOption::class,
             ],
             'TRACKING' => [
                 'Tracking > Orphan visits tracking' => Config\Option\Tracking\OrphanVisitsTrackingConfigOption::class,
@@ -115,6 +118,7 @@ return [
                 'Mercure > Public URL' => Config\Option\Mercure\MercurePublicUrlConfigOption::class,
                 'Mercure > Internal URL' => Config\Option\Mercure\MercureInternalUrlConfigOption::class,
                 'Mercure > JWT Secret' => Config\Option\Mercure\MercureJwtSecretConfigOption::class,
+                'Mercure > Version' => Config\Option\Mercure\MercureVersionConfigOption::class,
                 'RabbitMQ > Enable' => Config\Option\RabbitMq\RabbitMqEnabledConfigOption::class,
                 'RabbitMQ > Host' => Config\Option\RabbitMq\RabbitMqHostConfigOption::class,
                 'RabbitMQ > SSL' => Config\Option\RabbitMq\RabbitMqUseSslConfigOption::class,
@@ -126,6 +130,11 @@ return [
                 'Matomo > Server URL' => Config\Option\Matomo\MatomoBaseUrlConfigOption::class,
                 'Matomo > Site ID' => Config\Option\Matomo\MatomoSiteIdConfigOption::class,
                 'Matomo > API token' => Config\Option\Matomo\MatomoApiTokenConfigOption::class,
+                'Matomo > Visit type dimension' => Config\Option\Matomo\MatomoVisitTypeDimensionIdConfigOption::class,
+                'Matomo > Visit domain dimension' =>
+                    Config\Option\Matomo\MatomoVisitDomainDimensionIdConfigOption::class,
+                'Matomo > Is orphan visit dimension' =>
+                    Config\Option\Matomo\MatomoIsOrphanDimensionIdConfigOption::class,
                 'Real-time updates > topics' => Config\Option\RealTimeUpdates\RealTimeUpdatesTopicsConfigOption::class,
             ],
         ],
@@ -167,6 +176,7 @@ return [
             Config\Option\Mercure\MercurePublicUrlConfigOption::class => InvokableFactory::class,
             Config\Option\Mercure\MercureInternalUrlConfigOption::class => InvokableFactory::class,
             Config\Option\Mercure\MercureJwtSecretConfigOption::class => InvokableFactory::class,
+            Config\Option\Mercure\MercureVersionConfigOption::class => InvokableFactory::class,
             Config\Option\RabbitMq\RabbitMqEnabledConfigOption::class => InvokableFactory::class,
             Config\Option\RabbitMq\RabbitMqHostConfigOption::class => InvokableFactory::class,
             Config\Option\RabbitMq\RabbitMqUseSslConfigOption::class => InvokableFactory::class,
@@ -178,7 +188,11 @@ return [
             Config\Option\Matomo\MatomoBaseUrlConfigOption::class => InvokableFactory::class,
             Config\Option\Matomo\MatomoSiteIdConfigOption::class => InvokableFactory::class,
             Config\Option\Matomo\MatomoApiTokenConfigOption::class => InvokableFactory::class,
+            Config\Option\Matomo\MatomoVisitTypeDimensionIdConfigOption::class => InvokableFactory::class,
+            Config\Option\Matomo\MatomoVisitDomainDimensionIdConfigOption::class => InvokableFactory::class,
+            Config\Option\Matomo\MatomoIsOrphanDimensionIdConfigOption::class => InvokableFactory::class,
             Config\Option\UrlShortener\GeoLiteLicenseKeyConfigOption::class => InvokableFactory::class,
+            Config\Option\Geolocation\GeolocationStrategiesConfigOption::class => InvokableFactory::class,
             Config\Option\Tracking\OrphanVisitsTrackingConfigOption::class => InvokableFactory::class,
             Config\Option\Tracking\DisableTrackParamConfigOption::class => InvokableFactory::class,
             Config\Option\Tracking\DisableTrackingFromConfigOption::class => InvokableFactory::class,
